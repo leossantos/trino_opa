@@ -65,6 +65,12 @@ filtered_columns contains column if {
     column := column_name
 }
 
+rowFilters contains {"expression": "has_3p_access_control = false"} if {
+    user := input.context.identity.user
+    user_role := data.users[user].role
+    user_role != "admin"
+}
+
 # Batch endpoint for filtering resources (used by Trino for SHOW commands)
 # Returns indices of allowed resources based on user permissions
 batch := [ i |
@@ -72,4 +78,4 @@ batch := [ i |
     input.action.filterResources[i]
     user := input.context.identity.user
     data.users[user]  # User must exist in our database
-]
+] 
