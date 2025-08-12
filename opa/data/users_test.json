@@ -1,0 +1,13 @@
+{
+  "users": {
+    "leonardo.soares@quintoandar.com.br": [
+      "data_gov:read",
+      "3p:read"
+    ]
+  },
+  "filter_rules": {
+    "public.teste_listings": {
+      
+    }
+  }
+}

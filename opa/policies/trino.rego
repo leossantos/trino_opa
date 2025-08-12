@@ -2,6 +2,7 @@ package trino
 
 # Import data diretamente (sem alias)
 import data
+import data.tables
 
 # Default deny
 default allow := false
@@ -69,6 +70,14 @@ rowFilters contains {"expression": "has_3p_access_control = false"} if {
     user := input.context.identity.user
     user_role := data.users[user].role
     user_role != "admin"
+
+    # Apply only to tables that have the has_3p_access_control column
+    table := input.action.resource.table.tableName
+    table_has_3p_access_control(table)
+}
+
+table_has_3p_access_control(table) if {
+    tables.has_3p_access_control.tables[table]
 }
 
 # Batch endpoint for filtering resources (used by Trino for SHOW commands)
