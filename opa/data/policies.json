@@ -1,0 +1,21 @@
+{
+  "policies": {
+    "has_3p_access_control": {
+      "column_name": "has_3p_access_control",
+      "comparison": "=",
+      "value": false
+    }
+  },
+  "tables": {
+    "postgresql.public.real_estate_sales": {
+      "policies": [
+        "has_3p_access_control"
+      ]
+    },
+    "postgresql.public.listings": {
+      "policies": [
+        "has_3p_access_control"
+      ]
+    }
+  }
+}
